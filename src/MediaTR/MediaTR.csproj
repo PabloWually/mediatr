@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <IsTrimmable>true</IsTrimmable>
+    
+    <!-- Package Information -->
+    <PackageId>MediaTR</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>MediaTR Contributors</Authors>
+    <Description>Zero-allocation mediator pattern implementation for .NET with Source Generator support. Native AOT compatible.</Description>
+    <PackageTags>mediator;cqrs;sourcegenerator;aot;performance</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/yourusername/mediatr</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/yourusername/mediatr</PackageProjectUrl>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MediaTR.SourceGenerator" />
+    <InternalsVisibleTo Include="MediaTR.Tests" />
+  </ItemGroup>
+
+</Project>
