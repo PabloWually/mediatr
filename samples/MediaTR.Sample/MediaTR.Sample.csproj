@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!--
+      PublishAot=true activa el compilador AOT nativo.
+      El source generator garantiza que no haya reflexión en el hot-path,
+      por lo que la publicación AOT es posible sin rdxml ni DynamicDependency.
+    -->
+    <PublishAot>true</PublishAot>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      Para el proyecto de ejemplo bajamos el nivel de análisis a "recommended"
+      y desactivamos reglas de localización y visibilidad que no aplican a apps de consola.
+    -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!--
+      Emite los archivos generados en disco para que puedas inspeccionarlos en:
+      obj/Generated/MediaTR.SourceGenerator/MediaTR.SourceGenerator.MediaTRGenerator/
+    -->
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath>$(BaseIntermediateOutputPath)Generated</CompilerGeneratedFilesOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Referencia al proyecto con las abstracciones -->
+    <ProjectReference Include="..\..\src\MediaTR\MediaTR.csproj" />
+
+    <!--
+      Referencia al Source Generator.
+      OutputItemType="Analyzer"    → le dice a MSBuild que es un analyzer/generator, no un assembly.
+      ReferenceOutputAssembly="false" → no se copia al output ni se referencia como tipo regular.
+    -->
+    <ProjectReference
+      Include="..\..\src\MediaTR.SourceGenerator\MediaTR.SourceGenerator.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Necesario para BuildServiceProvider() en apps de consola / tests -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.*" />
+  </ItemGroup>
+</Project>

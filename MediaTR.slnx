@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/MediaTR/MediaTR.csproj" />
+  <Project Path="src/MediaTR.SourceGenerator/MediaTR.SourceGenerator.csproj" />
+  <Project Path="samples/MediaTR.Sample/MediaTR.Sample.csproj" />
+</Solution>
